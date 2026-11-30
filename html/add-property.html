@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstateFlow - Add Property</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/add-property.css">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h2>EstateFlow</h2>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="add-property.html" class="active">Add Property</a></li>
+          <li><a href="customer.html">Customer</a></li>
+          <li><a href="transaction.html">Transaction</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html">Settings</a>
+        <a href="logout.html">Logout</a>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <header class="dashboard-header">
+
+        <!-- Mobile Three-Dot Menu Button (Left Side) -->
+        <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <div>
+          <h1>Add New Property</h1>
+          <p>Add a new property to your listings.</p>
+        </div>
+      </header>
+
+      <!-- Add Property Form -->
+      <section class="property-form-section">
+
+        <form id="propertyForm">
+
+          <!-- Basic Information -->
+          <div class="form-section">
+            <h2>Basic Information</h2>
+            <p>Enter the basic details of your property.</p>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="propertyTitle">Property Title</label>
+                <input type="text" id="propertyTitle" placeholder="e.g. Modern Luxury Villa" required>
+              </div>
+
+              <div class="form-group">
+                <label for="propertyType">Property Type</label>
+                <select id="propertyType" required>
+                  <option value="">Select Property Type</option>
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="land">Land</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="propertyPurpose">Property Purpose</label>
+                <select id="propertyPurpose" required>
+                  <option value="">Select Purpose</option>
+                  <option value="sale">For Sale</option>
+                  <option value="rent">For Rent</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="propertyPrice">Property Price (₹)</label>
+                <input type="number" id="propertyPrice" placeholder="Enter property price" min="1" required>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Location Information -->
+          <div class="form-section">
+
+            <h2>Location Information</h2>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="propertyCity">City</label>
+                <input type="text" id="propertyCity" placeholder="e.g. Jaipur" required>
+              </div>
+
+              <div class="form-group">
+                <label for="propertyArea">Locality / Area</label>
+                <input type="text" id="propertyArea" placeholder="e.g. Vaishali Nagar" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="propertyAddress">Full Address</label>
+                <textarea id="propertyAddress" rows="3" placeholder="Enter complete property address"
+                  required></textarea>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Property Description -->
+          <div class="form-section">
+
+            <h2>Property Description</h2>
+
+            <div class="form-group">
+              <label for="propertyDescription">Description</label>
+              <textarea id="propertyDescription" rows="5" placeholder="Describe your property..." required></textarea>
+            </div>
+
+          </div>
+
+          <!-- Property Media Upload -->
+          <div class="form-section">
+
+            <h2>Property Media</h2>
+            <p>Upload photos and videos of your property.</p>
+
+            <!-- Property Images -->
+            <div class="form-group">
+              <label for="propertyImages">Property Images</label>
+              <input type="file" id="propertyImages" accept="image/png, image/jpeg, image/webp" multiple>
+              <small>You can select multiple images (JPG, PNG, WEBP).</small>
+              <div id="imagePreview" class="media-preview"></div>
+            </div>
+
+            <!-- Property Videos -->
+            <div class="form-group">
+              <label for="propertyVideos">Property Videos</label>
+              <input type="file" id="propertyVideos" accept="video/mp4, video/webm, video/quicktime" multiple>
+              <small>You can select multiple videos (MP4, WEBM, MOV).</small>
+              <div id="videoPreview" class="media-preview"></div>
+            </div>
+
+          </div>
+
+          <button type="submit" id="savePropertyBtn" class="add-property-btn">
+            Save Property
+          </button>
+
+        </form>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script src="../js/add-property.js"></script>
+
+</body>
+
+</html>

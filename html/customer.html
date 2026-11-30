@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstateFlow - Customers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h2>EstateFlow</h2>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="customer.html" class="active">Customer</a></li>
+          <li><a href="transaction.html">Transaction</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html">Settings</a>
+        <a href="login.html">Logout</a>
+      </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="dashboard-header">
+
+        <!-- Mobile Three-Dot Menu Button (Left Side) -->
+        <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <div>
+          <h1>Customers</h1>
+          <p>Manage your buyers, renters and interested clients.</p>
+        </div>
+
+        <button type="button" class="add-customer-btn" id="addCustomerBtn">
+          + Add Customer
+        </button>
+
+      </header>
+
+
+      <!-- Customer Statistics -->
+      <section class="statistics">
+
+        <div class="stat-card">
+          <h3>Total Customers</h3>
+          <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Buyers</h3>
+          <p id="totalBuyers">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Renters</h3>
+          <p id="totalRenters">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Interested</h3>
+          <p id="interestedCustomers">0</p>
+        </div>
+
+      </section>
+
+
+      <!-- Customer Management -->
+      <section class="customer-management">
+
+        <!-- Search and Filters -->
+        <div class="customer-filters">
+
+          <input type="text" placeholder="Search customers..." class="search-input" id="customerSearch">
+
+          <select class="filter-select" id="customerTypeFilter">
+            <option value="">All Customer Types</option>
+            <option value="buyer">Buyer</option>
+            <option value="renter">Renter</option>
+          </select>
+
+          <select class="filter-select" id="customerStatusFilter">
+            <option value="">All Status</option>
+            <option value="interested">Interested</option>
+            <option value="contacted">Contacted</option>
+            <option value="negotiation">Negotiation</option>
+            <option value="closed">Closed</option>
+          </select>
+
+        </div>
+
+
+        <!-- Customer List -->
+        <div class="customer-list">
+
+          <h2>All Customers</h2>
+
+          <div id="customerContainer">
+
+            <table class="customer-table">
+
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Contact</th>
+                  <th>Interested Property</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="customerTableBody"></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- No Results Message -->
+        <p id="noCustomers" hidden>
+          No customers found. Try changing your search or filters.
+        </p>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- Add / Edit Customer Modal -->
+  <section class="customer-modal" id="customerModal" hidden>
+
+    <div class="customer-modal-content">
+
+      <!-- Modal Header -->
+      <div class="customer-modal-header">
+
+        <h2 id="customerModalTitle">Add New Customer</h2>
+
+        <button type="button" class="close-customer-modal" id="closeCustomerModalBtn" aria-label="Close customer modal">
+          &times;
+        </button>
+
+      </div>
+
+      <!-- Customer Form -->
+      <form id="customerForm">
+
+        <!-- Customer Name -->
+        <div class="form-group">
+          <label for="customerName">Customer Name</label>
+          <input type="text" id="customerName" placeholder="Enter customer name" required>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" placeholder="Enter 10-digit mobile number" maxlength="10" minlength="10"
+            pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number starting with 6–9" inputmode="numeric"
+            required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="customerEmail">Email Address</label>
+          <input type="email" id="customerEmail" placeholder="Enter valid email address"
+            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">
+        </div>
+
+        <!-- Customer Type -->
+        <div class="form-group">
+          <label for="customerType">Customer Type</label>
+          <select id="customerType" required>
+            <option value="">Select Customer Type</option>
+            <option value="buyer">Buyer</option>
+            <option value="renter">Renter</option>
+          </select>
+        </div>
+
+        <!-- Interested Property -->
+        <div class="form-group">
+          <label for="interestedProperty">Interested Property</label>
+          <select id="interestedProperty">
+            <option value="">Select Property</option>
+          </select>
+        </div>
+
+        <!-- Customer Status -->
+        <div class="form-group">
+          <label for="customerStatus">Status</label>
+          <select id="customerStatus" required>
+            <option value="interested">Interested</option>
+            <option value="contacted">Contacted</option>
+            <option value="negotiation">Negotiation</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+
+        <!-- Form Buttons -->
+        <div class="customer-form-buttons">
+          <button type="button" class="cancel-customer-btn" id="cancelCustomerBtn">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-customer-btn" id="saveCustomerBtn">
+            Save Customer
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- View Customer Modal -->
+  <section class="customer-modal" id="viewCustomerModal" hidden>
+
+    <div class="customer-modal-content">
+
+      <!-- Modal Header -->
+      <div class="customer-modal-header">
+
+        <h2>Customer Details</h2>
+
+        <button type="button" id="closeViewCustomerModal" class="close-customer-modal"
+          aria-label="Close customer details modal">
+          &times;
+        </button>
+
+      </div>
+
+      <!-- Customer Details -->
+      <div class="customer-details">
+
+        <p><strong>Name:</strong> <span id="viewCustomerName"></span></p>
+
+        <p><strong>Phone:</strong> <span id="viewCustomerPhone"></span></p>
+
+        <p><strong>Email:</strong> <a id="viewCustomerEmail" href="#">Send Email</a></p>
+
+        <p><strong>Customer Type:</strong> <span id="viewCustomerType"></span></p>
+
+        <p><strong>Interested Property:</strong> <span id="viewCustomerProperty"></span></p>
+
+        <p><strong>Status:</strong> <span id="viewCustomerStatus"></span></p>
+
+        <!-- Customer View Actions -->
+        <div class="customer-view-actions">
+
+          <button type="button" id="editViewCustomerBtn" class="edit-customer-btn">
+            Edit Customer
+          </button>
+
+          <button type="button" id="removeViewCustomerBtn" class="remove-customer-btn">
+            Remove Customer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- JavaScript -->
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script src="../js/customer.js"></script>
+
+</body>
+
+</html>

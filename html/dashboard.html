@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | EstateFlow</title>
+
+  <!-- Font Awesome (kept for modal close/theme icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Dashboard CSS -->
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- ================= SIDEBAR (Matched to Properties & Customer) ================= -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h2>EstateFlow</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="properties.html" class="nav-item">Properties</a>
+        <a href="customer.html" class="nav-item">Customer</a>
+        <a href="transaction.html" class="nav-item">Transaction</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="nav-item">Settings</a>
+        <button type="button" class="nav-item logout-btn" id="logoutButton">Logout</button>
+      </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="dashboard-header">
+
+        <!-- Mobile Three-Dot Menu Button (Left Side) -->
+        <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <div class="welcome-text">
+          <h1>Dashboard</h1>
+          <p id="welcomeMessage">
+            Welcome back! Here's your property overview.
+          </p>
+        </div>
+
+        <div class="header-actions">
+
+          <!-- Theme Toggle (Desktop only; hidden on mobile) -->
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <!-- Profile Badge (Matched to Transaction/Properties style) -->
+          <div class="profile">
+            <i class="fa-solid fa-user"></i>
+            <div class="profile-info">
+              <span class="profile-name" id="profileName">Owner</span>
+              <span class="profile-role">Administrator</span>
+            </div>
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- ================= STATISTICS (Matched to Properties & Customer) ================= -->
+      <section class="statistics">
+
+        <div class="stat-card">
+          <h3>Total Properties</h3>
+          <p id="totalProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Available</h3>
+          <p id="availableProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Sold</h3>
+          <p id="soldProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Rented</h3>
+          <p id="rentedProperties">0</p>
+        </div>
+
+      </section>
+
+
+      <!-- ================= RECENT PROPERTIES (Matched to Properties Page) ================= -->
+      <section class="recent-properties">
+
+        <div class="section-header">
+          <div>
+            <h2>Recent Properties</h2>
+            <p>Manage your latest property listings.</p>
+          </div>
+
+          <button type="button" class="add-property-btn" id="addPropertyButton">
+            + Add Property
+          </button>
+        </div>
+
+
+        <!-- SEARCH & FILTERS -->
+        <div class="property-filters">
+
+          <input type="text" id="propertySearch" class="search-input" placeholder="Search properties...">
+
+          <select id="propertyTypeFilter" class="filter-select">
+            <option value="">All Types</option>
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+            <option value="land">Land</option>
+          </select>
+
+          <select id="propertyStatusFilter" class="filter-select">
+            <option value="">All Status</option>
+            <option value="available">Available</option>
+            <option value="sold">Sold</option>
+            <option value="rented">Rented</option>
+          </select>
+
+        </div>
+
+
+        <!-- PROPERTY LIST -->
+        <div class="property-list">
+
+          <!-- PROPERTY 1 -->
+          <article class="property-card" data-type="residential" data-status="available">
+
+            <img class="property-main-image"
+              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80"
+              alt="Luxury residential villa">
+
+            <div class="property-details">
+              <h3>Luxury Villa</h3>
+              <p class="property-location">Location: Jaipur, Rajasthan</p>
+              <p class="property-price">Price: ₹1,25,00,000</p>
+              <p>Type: Residential</p>
+              <span class="property-status available">Available</span>
+
+              <button type="button" class="view-details-btn">
+                View Details
+              </button>
+            </div>
+
+            <!-- Gallery -->
+            <div class="property-gallery" hidden>
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+                alt="Villa interior">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80"
+                alt="Villa living area">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+                alt="Villa interior design">
+            </div>
+
+          </article>
+
+
+          <!-- PROPERTY 2 -->
+          <article class="property-card" data-type="commercial" data-status="rented">
+
+            <img class="property-main-image"
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+              alt="Commercial office building">
+
+            <div class="property-details">
+              <h3>Commercial Office</h3>
+              <p class="property-location">Location: Vaishali Nagar, Jaipur</p>
+              <p class="property-price">Price: ₹85,000 / month</p>
+              <p>Type: Commercial</p>
+              <span class="property-status rented">Rented</span>
+
+              <button type="button" class="view-details-btn">
+                View Details
+              </button>
+            </div>
+
+            <!-- Gallery -->
+            <div class="property-gallery" hidden>
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80"
+                alt="Office workspace">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80"
+                alt="Office interior">
+            </div>
+
+          </article>
+
+
+          <!-- PROPERTY 3 -->
+          <article class="property-card" data-type="land" data-status="sold">
+
+            <img class="property-main-image"
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+              alt="Open land plot">
+
+            <div class="property-details">
+              <h3>Residential Plot</h3>
+              <p class="property-location">Location: Bagru, Jaipur</p>
+              <p class="property-price">Price: ₹45,00,000</p>
+              <p>Type: Land</p>
+              <span class="property-status sold">Sold</span>
+
+              <button type="button" class="view-details-btn">
+                View Details
+              </button>
+            </div>
+
+            <!-- Gallery -->
+            <div class="property-gallery" hidden>
+              <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=80"
+                alt="Land plot">
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ================= PROPERTY DETAILS MODAL ================= -->
+  <div class="property-modal" id="propertyModal">
+
+    <div class="property-modal-content">
+
+      <button type="button" class="close-modal" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-header">
+        <h2 id="modalHeading">Property Details</h2>
+      </div>
+
+      <div class="modal-property-details">
+        <h3 id="modalTitle"></h3>
+        <p id="modalLocation"></p>
+        <p id="modalPrice"></p>
+        <span id="modalStatus"></span>
+      </div>
+
+      <div class="modal-gallery" id="modalGallery"></div>
+
+      <div class="modal-video-section" id="modalVideoSection">
+        <h3>Property Videos</h3>
+        <div id="modalVideos"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script type="module" src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

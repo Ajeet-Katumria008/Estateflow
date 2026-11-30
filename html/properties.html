@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstateFlow - Properties</title>
+
+  <link rel="stylesheet" href="../css/properties.css">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <h2>EstateFlow</h2>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="properties.html" class="active">Properties</a></li>
+          <li><a href="add-property.html">Add Property</a></li>
+          <li><a href="customer.html">Customer</a></li>
+          <li><a href="transaction.html">Transaction</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html">Settings</a>
+        <a href="logout.html">Logout</a>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <header class="dashboard-header">
+
+        <!-- Mobile Three-Dot Menu Button (Left Side) -->
+        <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <div>
+          <h1>My Properties</h1>
+          <p>View, filter, edit, and manage all your property listings.</p>
+        </div>
+        <a href="add-property.html" class="add-property-btn">+ Add Property</a>
+      </header>
+
+      <!-- Statistics -->
+      <section class="statistics">
+        <div class="stat-card">
+          <h3>Total Properties</h3>
+          <p id="totalProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Available</h3>
+          <p id="availableProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Sold</h3>
+          <p id="soldProperties">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Rented</h3>
+          <p id="rentedProperties">0</p>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="property-filters">
+        <input type="text" id="propertySearch" class="search-input"
+          placeholder="Search by title, location, city, or price...">
+
+        <select id="propertyTypeFilter" class="filter-select">
+          <option value="">All Types</option>
+          <option value="residential">Residential</option>
+          <option value="commercial">Commercial</option>
+          <option value="land">Land</option>
+        </select>
+
+        <select id="propertyStatusFilter" class="filter-select">
+          <option value="">All Status</option>
+          <option value="available">Available</option>
+          <option value="sold">Sold</option>
+          <option value="rented">Rented</option>
+        </select>
+      </section>
+
+      <!-- Property Cards Container -->
+      <section class="property-list">
+
+        <article class="property-card" data-id="static-1" data-type="residential" data-status="sold">
+          <img class="property-main-image"
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+            alt="Premium Independent House">
+          <div class="property-details">
+            <h3>Premium Independent House</h3>
+            <p class="property-location">Location: Mansarovar, Jaipur</p>
+            <p class="property-price">Price: ₹72,00,000</p>
+            <p>Type: Residential</p>
+            <span class="property-status sold">Sold</span>
+            <button type="button" class="view-details-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-id="static-2" data-type="commercial" data-status="rented">
+          <img class="property-main-image"
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80"
+            alt="Modern Office Workspace">
+          <div class="property-details">
+            <h3>Modern Office Workspace</h3>
+            <p class="property-location">Location: Malviya Nagar, Jaipur</p>
+            <p class="property-price">Price: ₹45,000 / month</p>
+            <p>Type: Commercial</p>
+            <span class="property-status rented">Rented</span>
+            <button type="button" class="view-details-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-id="static-3" data-type="residential" data-status="available">
+          <img class="property-main-image"
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80"
+            alt="Elegant Modern House">
+          <div class="property-details">
+            <h3>Elegant Modern House</h3>
+            <p class="property-location">Location: Bagru, Rajasthan</p>
+            <p class="property-price">Price: ₹55,00,000</p>
+            <p>Type: Residential</p>
+            <span class="property-status available">Available</span>
+            <button type="button" class="view-details-btn">View Details</button>
+          </div>
+        </article>
+
+        <article class="property-card" data-id="static-4" data-type="land" data-status="sold">
+          <img class="property-main-image"
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80"
+            alt="Agricultural Land">
+          <div class="property-details">
+            <h3>Agricultural Land</h3>
+            <p class="property-location">Location: Ajmer, Rajasthan</p>
+            <p class="property-price">Price: ₹40,00,000</p>
+            <p>Type: Land</p>
+            <span class="property-status sold">Sold</span>
+            <button type="button" class="view-details-btn">View Details</button>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Property Details Modal -->
+  <div class="property-modal" id="propertyModal" hidden>
+    <div class="property-modal-content">
+      <button type="button" class="close-modal" id="closePropertyModalBtn" aria-label="Close modal">&times;</button>
+
+      <div class="modal-property-details">
+        <h2 id="modalTitle">Property Details</h2>
+        <p id="modalLocation"></p>
+        <p id="modalPrice"></p>
+        <p id="modalType"></p>
+        <p id="modalPurpose"></p>
+        <p id="modalDescription"></p>
+        <span class="property-status available" id="modalStatus">Available</span>
+      </div>
+
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-videos" id="modalVideos"></div>
+
+      <div class="property-status-control">
+        <label for="propertyStatusSelect">Change Status:</label>
+        <select id="propertyStatusSelect" class="status-select">
+          <option value="available">Available</option>
+          <option value="sold">Sold</option>
+          <option value="rented">Rented</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="editPropertyBtn" class="edit-property-btn">
+          Edit Property
+        </button>
+
+        <button type="button" id="removePropertyBtn" class="remove-property-btn">
+          Remove Property
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Property Modal -->
+  <div class="property-modal" id="editPropertyModal" hidden>
+    <div class="property-modal-content">
+      <button type="button" class="close-modal" id="closeEditModalBtn" aria-label="Close edit modal">&times;</button>
+
+      <div class="modal-header">
+        <h2>Edit Property</h2>
+      </div>
+
+      <form id="editPropertyForm" class="edit-property-form">
+        <div class="form-group">
+          <label for="editPropertyTitle">Property Title</label>
+          <input type="text" id="editPropertyTitle" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editPropertyType">Property Type</label>
+            <select id="editPropertyType" required>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="land">Land</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editPropertyPurpose">Purpose</label>
+            <select id="editPropertyPurpose" required>
+              <option value="sale">For Sale</option>
+              <option value="rent">For Rent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editPropertyPrice">Price (₹)</label>
+            <input type="number" id="editPropertyPrice" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editPropertyStatus">Status</label>
+            <select id="editPropertyStatus" required>
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+              <option value="rented">Rented</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="editPropertyCity">City</label>
+            <input type="text" id="editPropertyCity">
+          </div>
+
+          <div class="form-group">
+            <label for="editPropertyArea">Locality / Area</label>
+            <input type="text" id="editPropertyArea">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editPropertyAddress">Full Address</label>
+          <input type="text" id="editPropertyAddress">
+        </div>
+
+        <div class="form-group">
+          <label for="editPropertyDescription">Description</label>
+          <textarea id="editPropertyDescription" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="editPropertyImages">Add Property Images</label>
+          <input type="file" id="editPropertyImages" accept="image/png, image/jpeg, image/webp" multiple>
+          <small>Existing images will be kept; new images will be added.</small>
+          <div id="editImagePreview" class="media-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="editPropertyVideos">Add Property Videos</label>
+          <input type="file" id="editPropertyVideos" accept="video/mp4, video/webm, video/quicktime" multiple>
+          <small>Small videos (&le; 1.5 MB) will be saved to keep browser storage smooth.</small>
+          <div id="editVideoPreview" class="media-preview"></div>
+        </div>
+
+        <div class="modal-action-buttons">
+          <button type="button" id="cancelEditPropertyBtn" class="cancel-edit-btn">Cancel</button>
+          <button type="submit" class="save-edit-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expanded Photo / Video Lightbox Modal -->
+  <div class="property-modal media-lightbox-modal" id="mediaLightboxModal" hidden>
+    <div class="media-lightbox-content">
+      <button type="button" class="close-modal" id="closeMediaLightboxBtn"
+        aria-label="Close expanded media">&times;</button>
+      <div class="media-lightbox-stage" id="mediaLightboxStage"></div>
+    </div>
+  </div>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script src="../js/properties.js"></script>
+
+</body>
+
+</html>

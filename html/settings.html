@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - EstateFlow</title>
+
+  <link rel="stylesheet" href="../css/settings.css">
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span>EstateFlow</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a href="dashboard.html" class="nav-item">
+        <span>Dashboard</span>
+      </a>
+
+      <a href="properties.html" class="nav-item">
+        <span>Properties</span>
+      </a>
+
+      <a href="customer.html" class="nav-item">
+        <span>Customer</span>
+      </a>
+
+      <a href="transaction.html" class="nav-item">
+        <span>Transaction</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <a href="settings.html" class="nav-item active">
+        <span>Settings</span>
+      </a>
+
+      <a href="login.html" class="nav-item logout-btn">
+        <span>Logout</span>
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="page-header">
+
+      <!-- Mobile Three-Dot Menu Button (Left Side) -->
+      <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </button>
+
+      <div class="header-left">
+        <h1>Settings</h1>
+        <p>Manage your account and application preferences</p>
+      </div>
+
+      <div class="header-right">
+        <div class="profile">
+
+          <div class="profile-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <div class="profile-info">
+            <h4 id="settingsProfileName">Owner</h4>
+            <span>Administrator</span>
+          </div>
+
+        </div>
+      </div>
+
+    </header>
+
+
+    <!-- SETTINGS CONTENT -->
+    <div class="settings-container">
+
+      <!-- PROFILE SETTINGS -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="heading-icon">
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <div>
+            <h2>Profile Settings</h2>
+            <p>Manage your personal account information</p>
+          </div>
+        </div>
+
+        <form id="profileForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="userName">Full Name</label>
+              <input type="text" id="userName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Email Address</label>
+              <input type="email" id="userEmail" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+              <label for="userPhone">Phone Number</label>
+              <input type="tel" id="userPhone" placeholder="Enter your phone number">
+            </div>
+
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Profile
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- APPEARANCE SETTINGS (ALL 3 THEMES) -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="heading-icon">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+
+          <div>
+            <h2>Appearance</h2>
+            <p>Choose a theme and apply it across all EstateFlow pages</p>
+          </div>
+        </div>
+
+        <div class="setting-option">
+
+          <div class="setting-option-info">
+            <h3>Change Theme</h3>
+            <p>Cycle between Default Blue, White, and Black themes</p>
+          </div>
+
+          <button type="button" id="themeToggle" class="theme-btn">
+            <i class="fa-solid fa-palette"></i>
+            <span>Default Blue</span>
+          </button>
+
+        </div>
+
+        <div class="theme-preview">
+
+          <button type="button" id="defaultThemeOption" class="theme-preview-box default-preview">
+            <i class="fa-solid fa-palette"></i>
+            <span>Default Blue</span>
+          </button>
+
+          <button type="button" id="whiteThemeOption" class="theme-preview-box light-preview">
+            <i class="fa-solid fa-sun"></i>
+            <span>White</span>
+          </button>
+
+          <button type="button" id="blackThemeOption" class="theme-preview-box black-preview">
+            <i class="fa-solid fa-moon"></i>
+            <span>Black</span>
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- NOTIFICATION SETTINGS -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="heading-icon">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+
+          <div>
+            <h2>Notifications</h2>
+            <p>Choose which notifications you want to receive</p>
+          </div>
+        </div>
+
+        <div class="setting-option">
+
+          <div class="setting-option-info">
+            <h3>Property Updates</h3>
+            <p>Notifications about property activity</p>
+          </div>
+
+          <label class="toggle-switch">
+            <input type="checkbox" id="propertyNotifications">
+            <span class="toggle-slider"></span>
+          </label>
+
+        </div>
+
+        <div class="setting-option">
+
+          <div class="setting-option-info">
+            <h3>Transaction Updates</h3>
+            <p>Notifications about new transactions</p>
+          </div>
+
+          <label class="toggle-switch">
+            <input type="checkbox" id="transactionNotifications">
+            <span class="toggle-slider"></span>
+          </label>
+
+        </div>
+
+        <div class="setting-option">
+
+          <div class="setting-option-info">
+            <h3>Customer Updates</h3>
+            <p>Notifications about customer activity</p>
+          </div>
+
+          <label class="toggle-switch">
+            <input type="checkbox" id="customerNotifications">
+            <span class="toggle-slider"></span>
+          </label>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECURITY SETTINGS -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="heading-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div>
+            <h2>Security</h2>
+            <p>Update your account password</p>
+          </div>
+        </div>
+
+        <form id="passwordForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input type="password" id="currentPassword" placeholder="Enter current password">
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input type="password" id="newPassword" placeholder="Enter new password">
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" placeholder="Confirm new password">
+            </div>
+
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <i class="fa-solid fa-lock"></i>
+            Update Password
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- DATA MANAGEMENT -->
+      <section class="settings-card">
+
+        <div class="card-heading">
+          <div class="heading-icon">
+            <i class="fa-solid fa-database"></i>
+          </div>
+
+          <div>
+            <h2>Data Management</h2>
+            <p>Manage your application data</p>
+          </div>
+        </div>
+
+        <div class="setting-option">
+
+          <div class="setting-option-info">
+            <h3>Export Application Data</h3>
+            <p>Download a backup of your saved data</p>
+          </div>
+
+          <button type="button" id="exportDataBtn" class="secondary-btn">
+            <i class="fa-solid fa-download"></i>
+            Export Data
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Settings saved successfully!</span>
+  </div>
+
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script src="../js/settings.js"></script>
+
+</body>
+
+</html>

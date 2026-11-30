@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EstateFlow - Transactions</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Transaction CSS -->
+  <link rel="stylesheet" href="../css/transaction.css">
+  <link rel="stylesheet" href="../css/mobile-responsive.css">
+  <link rel="stylesheet" href="../css/mobile-dots-drawer.css">
+
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="logo">
+        <h2>EstateFlow</h2>
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <ul>
+
+          <li>
+            <a href="dashboard.html">
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a href="properties.html">
+              Properties
+            </a>
+          </li>
+
+          <li>
+            <a href="customer.html">
+              Customer
+            </a>
+          </li>
+
+          <li>
+            <a href="transaction.html" class="active">
+              Transaction
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Sidebar Bottom -->
+      <div class="sidebar-bottom">
+
+        <a href="settings.html">
+          Settings
+        </a>
+
+        <a href="login.html">
+          Logout
+        </a>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="dashboard-header">
+
+        <!-- Mobile Three-Dot Menu Button (Left Side) -->
+        <button type="button" class="mobile-dots-btn" id="mobileDotsMenuBtn" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+        <div class="welcome-text">
+
+          <h1>Transactions</h1>
+
+          <p>
+            Manage your property transactions and payments.
+          </p>
+
+        </div>
+
+        <!-- Owner Profile -->
+        <div class="header-action">
+
+          <div class="profile">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>Owner</span>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- ================= STATISTICS ================= -->
+
+      <section class="statistics">
+
+        <!-- Total Transactions -->
+        <div class="stat-card">
+
+          <div class="stat-card-content">
+
+            <h3>Total Transactions</h3>
+
+            <p id="totalTransactions">0</p>
+
+            <small>All transactions</small>
+
+          </div>
+
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-money-bill-transfer"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Completed -->
+        <div class="stat-card">
+
+          <div class="stat-card-content">
+
+            <h3>Completed</h3>
+
+            <p id="completedTransactions">0</p>
+
+            <small>Successfully completed</small>
+
+          </div>
+
+          <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Pending -->
+        <div class="stat-card">
+
+          <div class="stat-card-content">
+
+            <h3>Pending</h3>
+
+            <p id="pendingTransactions">0</p>
+
+            <small>Awaiting completion</small>
+
+          </div>
+
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+        </div>
+
+
+        <!-- Revenue -->
+        <div class="stat-card">
+
+          <div class="stat-card-content">
+
+            <h3>Total Revenue</h3>
+
+            <p id="totalRevenue">₹0</p>
+
+            <small>Total transaction value</small>
+
+          </div>
+
+          <div class="stat-icon purple">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= TRANSACTION MANAGEMENT ================= -->
+
+      <section class="transaction-management">
+
+        <!-- Section Header -->
+        <div class="section-header">
+
+          <div>
+
+            <h2>Transaction Records</h2>
+
+            <p>
+              View and manage all property transactions.
+            </p>
+
+          </div>
+
+          <button type="button" class="add-transaction-btn" id="addTransactionBtn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Transaction
+
+          </button>
+
+        </div>
+
+
+        <!-- Search & Filters -->
+        <div class="transaction-filters">
+
+          <!-- Search -->
+          <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" id="transactionSearch" class="search-input" placeholder="Search transactions...">
+
+          </div>
+
+
+          <!-- Type Filter -->
+          <select class="filter-select" id="transactionTypeFilter">
+
+            <option value="">All Types</option>
+
+            <option value="sale">
+              Sale
+            </option>
+
+            <option value="rent">
+              Rent
+            </option>
+
+          </select>
+
+
+          <!-- Status Filter -->
+          <select class="filter-select" id="transactionStatusFilter">
+
+            <option value="">All Statuses</option>
+
+            <option value="completed">
+              Completed
+            </option>
+
+            <option value="pending">
+              Pending
+            </option>
+
+            <option value="cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- ================= TRANSACTION TABLE ================= -->
+
+        <div class="transaction-table-container">
+
+          <table class="transaction-table">
+
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Property</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Description</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="transactionTableBody">
+
+              <!-- Transactions will be added using JavaScript -->
+
+            </tbody>
+
+          </table>
+
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState">
+
+            <div class="empty-state-icon">
+
+              <i class="fa-solid fa-receipt"></i>
+
+            </div>
+
+            <h3>No Transactions Found</h3>
+
+            <p>
+              You haven't added any transactions yet.
+              Start by adding your first transaction.
+            </p>
+
+            <button type="button" class="add-transaction-btn" id="emptyStateAddBtn">
+
+              <i class="fa-solid fa-plus"></i>
+
+              Add Transaction
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ================= ADD TRANSACTION MODAL ================= -->
+
+  <section class="transaction-modal" id="transactionModal" hidden>
+
+    <div class="transaction-modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+
+        <div>
+
+          <h2>Add Transaction</h2>
+
+          <p>
+            Enter the details of the property transaction.
+          </p>
+
+        </div>
+
+        <button type="button" class="close-modal" id="closeTransactionModal" aria-label="Close modal">
+
+          &times;
+
+        </button>
+
+      </div>
+
+
+      <!-- Transaction Form -->
+      <form id="transactionForm">
+
+        <!-- Property -->
+        <div class="form-group">
+
+          <label for="transactionProperty">
+            Property
+          </label>
+
+          <select id="transactionProperty" name="property" required>
+
+            <option value="">
+              Select Property
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Customer Name -->
+        <div class="form-group">
+
+          <label for="transactionCustomer">
+            Customer
+          </label>
+
+          <input type="text" id="transactionCustomer" name="customer" placeholder="Enter customer name" required>
+
+        </div>
+
+
+        <!-- Transaction Type -->
+        <div class="form-group">
+
+          <label for="transactionType">
+            Transaction Type
+          </label>
+
+          <select id="transactionType" name="type" required>
+
+            <option value="">
+              Select Type
+            </option>
+
+            <option value="sale">
+              Sale
+            </option>
+
+            <option value="rent">
+              Rent
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Amount -->
+        <div class="form-group">
+
+          <label for="transactionAmount">
+            Amount (₹)
+          </label>
+
+          <input type="number" id="transactionAmount" name="amount" placeholder="Enter amount" min="1" required>
+
+        </div>
+
+
+        <!-- Date -->
+        <div class="form-group">
+
+          <label for="transactionDate">
+            Transaction Date
+          </label>
+
+          <input type="date" id="transactionDate" name="date" required>
+
+        </div>
+
+
+        <!-- Status -->
+        <div class="form-group">
+
+          <label for="transactionStatus">
+            Status
+          </label>
+
+          <select id="transactionStatus" name="status" required>
+
+            <option value="pending">
+              Pending
+            </option>
+
+            <option value="completed">
+              Completed
+            </option>
+
+            <option value="cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Description -->
+        <div class="form-group">
+
+          <label for="transactionDescription">
+            Description
+          </label>
+
+          <textarea id="transactionDescription" name="description" placeholder="Additional transaction details..."
+            rows="4"></textarea>
+
+        </div>
+
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+          <button type="button" class="cancel-btn" id="cancelTransactionBtn">
+
+            Cancel
+
+          </button>
+
+          <button type="submit" class="save-transaction-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Transaction
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- ================= DESCRIPTION MODAL ================= -->
+
+  <section class="description-modal" id="descriptionModal" hidden>
+
+    <div class="description-modal-content">
+
+      <div class="description-modal-header">
+
+        <h2>Transaction Description</h2>
+
+        <button type="button" id="closeDescriptionModal" class="close-description-modal" aria-label="Close">
+          &times;
+        </button>
+
+      </div>
+
+      <div class="description-modal-body">
+
+        <p id="descriptionModalText"></p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/mobile-dots-drawer.js"></script>
+  <script src="../js/transaction.js"></script>
+
+</body>
+
+</html>

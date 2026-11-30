@@ -1,0 +1,804 @@
+/* =====================================
+1. BASIC RESET & THEME (DEFAULT BLUE)
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #111827;
+  --surface: #1b2432;
+  --card: #1b2432;
+  --sidebar: #101a2b;
+  --border: #303b4b;
+  --text: #f1f5f9;
+  --muted: #9ca3af;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --input-bg: #111827;
+  --hover-bg: #29374e;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* =====================================
+2. DASHBOARD LAYOUT & SIDEBAR
+===================================== */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 264px;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+  color: white;
+  padding: 25px 20px;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.logo h2 {
+  font-size: 25px;
+  margin-bottom: 45px;
+  color: white;
+}
+
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar nav ul li a,
+.sidebar-bottom a {
+  display: block;
+  text-decoration: none;
+  color: #cbd5e1;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a.active,
+.sidebar-bottom a:hover {
+  background: #29374e;
+  color: white;
+}
+
+.sidebar nav ul li a.active {
+  outline: 2px solid #60a5fa;
+  outline-offset: -2px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* =====================================
+3. MAIN CONTENT & HEADER
+===================================== */
+
+.main-content {
+  margin-left: 264px;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.dashboard-header p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.add-property-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.add-property-btn:hover {
+  background: var(--primary-hover);
+}
+
+
+/* =====================================
+4. STATISTICS
+===================================== */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.stat-card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+
+/* =====================================
+5. FILTERS & PROPERTY CARDS
+===================================== */
+
+.property-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #858e9d;
+}
+
+.search-input:focus {
+  border-color: #60a5fa;
+}
+
+.filter-select {
+  min-width: 135px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.property-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.property-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  border-color: #60a5fa;
+}
+
+.property-main-image {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.property-details {
+  padding: 18px;
+}
+
+.property-details h3 {
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.property-details p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.property-status {
+  display: inline-block;
+  padding: 6px 12px;
+  margin: 5px 0 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.property-status.available {
+  background: #064e3b;
+  color: #86efac;
+}
+
+.property-status.sold {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+.property-status.rented {
+  background: #78350f;
+  color: #fcd34d;
+}
+
+.view-details-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 15px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 7px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.view-details-btn:hover {
+  background: var(--primary-hover);
+}
+
+
+/* =====================================
+6. PROPERTY MODALS, EDIT, REMOVE & MEDIA
+===================================== */
+
+.property-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.property-modal[hidden] {
+  display: none !important;
+}
+
+.property-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.close-modal:hover {
+  color: var(--text);
+}
+
+.modal-header {
+  margin-bottom: 18px;
+  padding-right: 36px;
+}
+
+.modal-property-details h2 {
+  margin-bottom: 12px;
+}
+
+.modal-property-details p {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.modal-gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-gallery img:hover {
+  transform: scale(1.02);
+  border-color: var(--primary);
+}
+
+.modal-videos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.modal-videos video {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 8px;
+  background: #000000;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.property-status-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.status-select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.edit-property-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-property-btn:hover {
+  background: var(--primary-hover);
+}
+
+.remove-property-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-property-btn:hover {
+  background: #b91c1c;
+}
+
+.edit-property-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.edit-property-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.edit-property-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.edit-property-form small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.edit-property-form input,
+.edit-property-form select,
+.edit-property-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.media-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.edit-media-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.edit-media-item img,
+.edit-media-item video {
+  display: block;
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+}
+
+.remove-media-chip {
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-media-chip:hover {
+  background: #b91c1c;
+}
+
+.modal-action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cancel-edit-btn {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-edit-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* =====================================
+7. EXPANDED PHOTO / VIDEO LIGHTBOX
+===================================== */
+
+.media-lightbox-modal {
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.media-lightbox-content {
+  position: relative;
+  width: 92vw;
+  max-width: 980px;
+  max-height: 90vh;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+
+.media-lightbox-stage {
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 16px;
+}
+
+.media-lightbox-stage img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #090d16;
+}
+
+.media-lightbox-stage video {
+  width: 100%;
+  max-width: 900px;
+  max-height: 78vh;
+  border-radius: 10px;
+  background: #000000;
+}
+
+
+/* =====================================
+8. WHITE THEME (Theme #2)
+===================================== */
+
+body.theme-white {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --sidebar: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --input-bg: #f8fafc;
+  --hover-bg: #eff6ff;
+}
+
+body.theme-white .sidebar {
+  border-right: 1px solid var(--border);
+}
+
+body.theme-white .logo h2 {
+  color: #0f172a;
+}
+
+body.theme-white .sidebar nav ul li a,
+body.theme-white .sidebar-bottom a {
+  color: #475569;
+}
+
+body.theme-white .sidebar nav ul li a:hover,
+body.theme-white .sidebar-bottom a:hover {
+  background: #eff6ff;
+  color: #0f172a;
+}
+
+body.theme-white .sidebar nav ul li a.active {
+  background: #eff6ff;
+  color: #2563eb;
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+body.theme-white .property-status.available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+body.theme-white .property-status.sold {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+body.theme-white .property-status.rented {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+/* =====================================
+9. PURE BLACK THEME (Theme #3)
+===================================== */
+
+body.theme-black {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --card: #0f0f0f;
+  --sidebar: #050505;
+  --border: #262626;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --input-bg: #121212;
+  --hover-bg: #1a1a1a;
+}
+
+body.theme-black .sidebar {
+  border-right: 1px solid var(--border);
+}
+
+body.theme-black .sidebar nav ul li a:hover,
+body.theme-black .sidebar nav ul li a.active,
+body.theme-black .sidebar-bottom a:hover {
+  background: #171717;
+  color: #ffffff;
+}
+
+
+/* =====================================
+10. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .property-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .logo h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar-bottom {
+    margin-top: 20px;
+  }
+
+  .main-content {
+    margin-left: 0;
+    height: auto;
+    overflow-y: visible;
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .property-filters {
+    flex-direction: column;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .media-lightbox-content {
+    width: 96vw;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .statistics,
+  .property-list,
+  .modal-gallery {
+    grid-template-columns: 1fr;
+  }
+}
