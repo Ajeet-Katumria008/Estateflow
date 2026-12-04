@@ -2,10 +2,12 @@
    ESTATEFLOW - ADD PROPERTY
 ===================================== */
 
+import { waitForUser, loadCloudData, saveCloudData } from "./rtdb-store.js";
+
 document.addEventListener("DOMContentLoaded", function () {
 
   /* =====================================
-  1. DOM ELEMENTS
+     1. DOM ELEMENTS
   ===================================== */
 
   const propertyForm = document.querySelector("#propertyForm");
@@ -38,10 +40,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let activeImageObjectURLs = [];
   let activeVideoObjectURLs = [];
+  let currentUserId = null;
+
+  waitForUser().then((user) => {
+    if (user) {
+      currentUserId = user.uid;
+    }
+  });
 
 
   /* =====================================
-  2. OBJECT URL CLEANUP & MEDIA PREVIEW
+     2. OBJECT URL CLEANUP & MEDIA PREVIEW
   ===================================== */
 
   function clearObjectURLs(list) {
@@ -133,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  3. IMAGE COMPRESSION & BASE64 HELPERS
+     3. IMAGE COMPRESSION & BASE64 HELPERS
   ===================================== */
 
   function readFileAsDataURL(file) {
@@ -152,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function compressImageToDataURL(file, maxWidth = 1000, quality = 0.72) {
+  function compressImageToDataURL(file, maxWidth = 900, quality = 0.68) {
     return new Promise(function (resolve, reject) {
       const reader = new FileReader();
 
@@ -206,28 +215,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  4. LOCAL STORAGE HELPERS
+     4. STORAGE & RTDB HELPERS
   ===================================== */
+
+  function normalizeList(val) {
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+    return [];
+  }
 
   function getStoredProperties() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      return normalizeList(JSON.parse(raw));
     } catch (error) {
       console.error("Unable to read saved properties:", error);
       return [];
     }
   }
 
-  function savePropertyList(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  async function persistPropertyList(list) {
+    const cleanList = normalizeList(list);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
+
+    const user = currentUserId ? { uid: currentUserId } : await waitForUser();
+    if (user?.uid) {
+      currentUserId = user.uid;
+      await saveCloudData(user.uid, STORAGE_KEY, cleanList);
+    }
   }
 
 
   /* =====================================
-  5. FORM SUBMISSION
+     5. FORM SUBMISSION
   ===================================== */
 
   if (propertyForm) {
@@ -295,18 +316,27 @@ document.addEventListener("DOMContentLoaded", function () {
           createdAt: new Date().toISOString()
         };
 
-        const existingProperties = getStoredProperties();
-        existingProperties.unshift(newProperty);
+        const user = currentUserId ? { uid: currentUserId } : await waitForUser();
+        let baseList = getStoredProperties();
+
+        if (user?.uid) {
+          currentUserId = user.uid;
+          const cloudList = await loadCloudData(user.uid, STORAGE_KEY, null);
+          if (cloudList !== null) {
+            baseList = normalizeList(cloudList);
+          }
+        }
+
+        const updatedList = [newProperty, ...baseList.filter((item) => String(item.id) !== String(newProperty.id))];
 
         try {
-          savePropertyList(existingProperties);
+          await persistPropertyList(updatedList);
         } catch (storageError) {
-          // If videos caused a storage quota error, retry without videos
           if (videos.length > 0) {
             newProperty.videos = [];
-            savePropertyList(existingProperties);
+            await persistPropertyList(updatedList);
             alert(
-              "Property saved, but video(s) were omitted because browser storage is full."
+              "Property saved, but video(s) were omitted due to storage size limits."
             );
           } else {
             throw storageError;
@@ -315,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (skippedVideoCount > 0) {
           alert(
-            `${skippedVideoCount} large video file(s) (>1.5 MB) were skipped to keep storage working.`
+            `${skippedVideoCount} large video file(s) (>1.5 MB) were skipped to keep sync fast.`
           );
         }
 
@@ -327,7 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (error) {
         console.error("Error saving property:", error);
         alert(
-          "Unable to save property. Try selecting fewer or smaller images."
+          "Unable to save property. Try selecting fewer or smaller images/videos."
         );
       } finally {
         if (saveButton) {
