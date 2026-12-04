@@ -3,6 +3,8 @@
    View, Edit (with Media), Remove & Expanded Lightbox
 ===================================== */
 
+import { waitForUser, loadCloudData, saveCloudData, subscribeCloudData } from "./rtdb-store.js";
+
 document.addEventListener("DOMContentLoaded", function () {
   const propertyList = document.querySelector(".property-list");
   const searchInput = document.getElementById("propertySearch");
@@ -61,6 +63,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const FALLBACK_IMG =
     "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80";
 
+  // Snapshot initial static cards before any DOM removal occurs
+  const initialStaticCards = propertyList
+    ? Array.from(propertyList.querySelectorAll(".property-card:not([data-dynamic='true'])")).map((el, idx) => ({
+      id: el.dataset.id || `static-prop-${idx + 1}`,
+      el
+    }))
+    : [];
+
+  let currentUserId = null;
   let activeTarget = null;
   let draftEditImages = [];
   let draftEditVideos = [];
@@ -74,22 +85,38 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  function normalizeArray(val) {
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+    return [];
+  }
+
   function getSavedProperties() {
-    const list = safeParse(STORAGE_KEY, []);
-    return Array.isArray(list) ? list : [];
+    return normalizeArray(safeParse(STORAGE_KEY, []));
   }
 
   function saveProperties(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    const cleanList = normalizeArray(list);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanList));
+    if (currentUserId) {
+      saveCloudData(currentUserId, STORAGE_KEY, cleanList).catch((err) =>
+        console.warn("Failed to sync properties to RTDB:", err)
+      );
+    }
   }
 
   function getRemovedStaticIds() {
-    const list = safeParse(REMOVED_STATIC_KEY, []);
-    return Array.isArray(list) ? list.map(String) : [];
+    return normalizeArray(safeParse(REMOVED_STATIC_KEY, [])).map(String);
   }
 
   function saveRemovedStaticIds(ids) {
-    localStorage.setItem(REMOVED_STATIC_KEY, JSON.stringify(Array.from(new Set(ids.map(String)))));
+    const cleanIds = Array.from(new Set(normalizeArray(ids).map(String)));
+    localStorage.setItem(REMOVED_STATIC_KEY, JSON.stringify(cleanIds));
+    if (currentUserId) {
+      saveCloudData(currentUserId, REMOVED_STATIC_KEY, cleanIds).catch((err) =>
+        console.warn("Failed to sync removed static properties to RTDB:", err)
+      );
+    }
   }
 
   function getStaticOverrides() {
@@ -98,7 +125,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function saveStaticOverrides(data) {
-    localStorage.setItem(OVERRIDES_KEY, JSON.stringify(data));
+    const cleanObj = data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    localStorage.setItem(OVERRIDES_KEY, JSON.stringify(cleanObj));
+    if (currentUserId) {
+      saveCloudData(currentUserId, OVERRIDES_KEY, cleanObj).catch((err) =>
+        console.warn("Failed to sync property overrides to RTDB:", err)
+      );
+    }
   }
 
   function formatINR(price) {
@@ -184,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function compressImageToDataURL(file, maxWidth = 1000, quality = 0.72) {
+  function compressImageToDataURL(file, maxWidth = 900, quality = 0.68) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -224,15 +257,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!propertyList) return;
     const removedIds = getRemovedStaticIds();
     const overrides = getStaticOverrides();
-    const staticCards = Array.from(propertyList.querySelectorAll(".property-card:not([data-dynamic='true'])"));
 
-    staticCards.forEach((card, idx) => {
-      const staticId = card.dataset.id || `static-prop-${idx + 1}`;
+    initialStaticCards.forEach(({ id: staticId, el: card }) => {
       card.dataset.id = staticId;
 
       if (removedIds.includes(staticId)) {
         card.remove();
         return;
+      }
+
+      if (!card.isConnected) {
+        propertyList.appendChild(card);
       }
 
       const ov = overrides[staticId];
@@ -329,6 +364,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     propertyList.prepend(fragment);
+  }
+
+  function renderAllProperties() {
+    syncStaticCards();
+    renderSavedProperties();
+    updateStatsAndFilter();
   }
 
   function updateStatsAndFilter() {
@@ -584,14 +625,12 @@ document.addEventListener("DOMContentLoaded", function () {
           String(p.id) === String(activeTarget.id) ? { ...p, status: nextStatus } : p
         );
         saveProperties(updated);
-        renderSavedProperties();
       } else {
         const overrides = getStaticOverrides();
         overrides[activeTarget.id] = { ...(overrides[activeTarget.id] || {}), status: nextStatus };
         saveStaticOverrides(overrides);
-        syncStaticCards();
       }
-      updateStatsAndFilter();
+      renderAllProperties();
     });
   }
 
@@ -652,7 +691,6 @@ document.addEventListener("DOMContentLoaded", function () {
             String(p.id) === String(activeTarget.id) ? { ...p, ...updatedFields } : p
           );
           saveProperties(updated);
-          renderSavedProperties();
         } else {
           const overrides = getStaticOverrides();
           const loc = [updatedFields.area, updatedFields.city].filter(Boolean).join(", ") || updatedFields.address;
@@ -661,10 +699,9 @@ document.addEventListener("DOMContentLoaded", function () {
             location: loc
           };
           saveStaticOverrides(overrides);
-          syncStaticCards();
         }
 
-        updateStatsAndFilter();
+        renderAllProperties();
         closeModal(editPropertyModal);
         activeTarget = null;
         alert("Property updated successfully!");
@@ -688,15 +725,13 @@ document.addEventListener("DOMContentLoaded", function () {
           (p) => String(p.id) !== String(activeTarget.id)
         );
         saveProperties(remaining);
-        renderSavedProperties();
       } else {
         const removed = getRemovedStaticIds();
         removed.push(activeTarget.id);
         saveRemovedStaticIds(removed);
-        syncStaticCards();
       }
 
-      updateStatsAndFilter();
+      renderAllProperties();
       closeModal(propertyModal);
       activeTarget = null;
       alert("Property removed successfully!");
@@ -747,7 +782,55 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typeFilter) typeFilter.addEventListener("change", updateStatsAndFilter);
   if (statusFilter) statusFilter.addEventListener("change", updateStatsAndFilter);
 
-  syncStaticCards();
-  renderSavedProperties();
-  updateStatsAndFilter();
+  // Immediate render from localStorage
+  renderAllProperties();
+
+  // Sync with Firebase Realtime Database for logged-in user
+  waitForUser().then(async (user) => {
+    if (!user) return;
+    currentUserId = user.uid;
+
+    const [cloudProps, cloudRemoved, cloudOverrides] = await Promise.all([
+      loadCloudData(currentUserId, STORAGE_KEY, null),
+      loadCloudData(currentUserId, REMOVED_STATIC_KEY, null),
+      loadCloudData(currentUserId, OVERRIDES_KEY, null)
+    ]);
+
+    if (cloudProps !== null) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeArray(cloudProps)));
+    } else if (getSavedProperties().length > 0) {
+      saveCloudData(currentUserId, STORAGE_KEY, getSavedProperties()).catch(() => { });
+    }
+
+    if (cloudRemoved !== null) {
+      localStorage.setItem(REMOVED_STATIC_KEY, JSON.stringify(normalizeArray(cloudRemoved).map(String)));
+    } else if (getRemovedStaticIds().length > 0) {
+      saveCloudData(currentUserId, REMOVED_STATIC_KEY, getRemovedStaticIds()).catch(() => { });
+    }
+
+    if (cloudOverrides && typeof cloudOverrides === "object") {
+      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(cloudOverrides));
+    } else if (Object.keys(getStaticOverrides()).length > 0) {
+      saveCloudData(currentUserId, OVERRIDES_KEY, getStaticOverrides()).catch(() => { });
+    }
+
+    renderAllProperties();
+
+    subscribeCloudData(currentUserId, STORAGE_KEY, (val) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeArray(val)));
+      renderAllProperties();
+    });
+
+    subscribeCloudData(currentUserId, REMOVED_STATIC_KEY, (val) => {
+      localStorage.setItem(REMOVED_STATIC_KEY, JSON.stringify(normalizeArray(val).map(String)));
+      renderAllProperties();
+    });
+
+    subscribeCloudData(currentUserId, OVERRIDES_KEY, (val) => {
+      if (val && typeof val === "object") {
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(val));
+        renderAllProperties();
+      }
+    });
+  });
 });

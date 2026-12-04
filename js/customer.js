@@ -2,10 +2,12 @@
    ESTATEFLOW - CUSTOMER MANAGEMENT
 ===================================== */
 
+import { waitForUser, loadCloudData, saveCloudData, subscribeCloudData } from "./rtdb-store.js";
+
 document.addEventListener("DOMContentLoaded", function () {
 
   /* =====================================
-  1. DOM ELEMENTS
+     1. DOM ELEMENTS
   ===================================== */
 
   const addCustomerBtn = document.getElementById("addCustomerBtn") || document.querySelector(".add-customer-btn");
@@ -51,32 +53,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  2. CUSTOMER DATA & STORAGE
+     2. CUSTOMER DATA & STORAGE
   ===================================== */
 
   const STORAGE_KEY = "estateFlowCustomers";
 
+  function normalizeArray(val) {
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+    return [];
+  }
+
   function loadCustomersFromStorage() {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
+      return normalizeArray(parsed);
     } catch (error) {
       console.error("Failed to parse customers from localStorage:", error);
       return [];
     }
   }
 
+  let currentUserId = null;
   let customers = loadCustomersFromStorage();
   let editingCustomerId = null;
   let viewingCustomerId = null;
 
   function saveCustomersToStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+    if (currentUserId) {
+      saveCloudData(currentUserId, STORAGE_KEY, customers).catch((err) =>
+        console.warn("Failed to sync customers to RTDB:", err)
+      );
+    }
   }
 
 
   /* =====================================
-  3. HELPERS
+     3. HELPERS
   ===================================== */
 
   function escapeCustomerHTML(value) {
@@ -95,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  4. STATISTICS
+     4. STATISTICS
   ===================================== */
 
   function updateCustomerStatistics() {
@@ -118,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  5. PROPERTY DROPDOWN
+     5. PROPERTY DROPDOWN
   ===================================== */
 
   function readJSONStorage(key, fallback) {
@@ -134,24 +148,21 @@ document.addEventListener("DOMContentLoaded", function () {
   function getCustomerProperties() {
     let properties = [];
 
-    const savedProperties = readJSONStorage("estateFlowProperties", []);
-    if (Array.isArray(savedProperties)) {
-      properties = properties.concat(savedProperties);
-    }
+    const savedProperties = normalizeArray(readJSONStorage("estateFlowProperties", []));
+    properties = properties.concat(savedProperties);
 
-    const removedStaticProperties = readJSONStorage("estateFlowRemovedStaticProperties", []);
-    const removedIds = Array.isArray(removedStaticProperties) ? removedStaticProperties : [];
+    const removedIds = normalizeArray(readJSONStorage("estateFlowRemovedStaticProperties", [])).map(String);
 
     const samplePropertyOverrides = readJSONStorage("estateFlowSamplePropertyOverrides", {});
     if (Array.isArray(samplePropertyOverrides)) {
-      properties = properties.concat(samplePropertyOverrides);
+      properties = properties.concat(samplePropertyOverrides.filter(Boolean));
     } else if (samplePropertyOverrides && typeof samplePropertyOverrides === "object") {
-      properties = properties.concat(Object.values(samplePropertyOverrides));
+      properties = properties.concat(Object.values(samplePropertyOverrides).filter(Boolean));
     }
 
     properties = properties.filter(property => {
       if (!property) return false;
-      return !removedIds.includes(property.id);
+      return !removedIds.includes(String(property.id));
     });
 
     const uniqueProperties = [];
@@ -159,8 +170,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     properties.forEach(property => {
       if (!property || property.id === undefined || property.id === null) return;
-      if (!propertyIds.has(property.id)) {
-        propertyIds.add(property.id);
+      const strId = String(property.id);
+      if (!propertyIds.has(strId)) {
+        propertyIds.add(strId);
         uniqueProperties.push(property);
       }
     });
@@ -171,6 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function populatePropertyDropdown() {
     if (!interestedProperty) return;
 
+    const currentVal = interestedProperty.value;
     interestedProperty.innerHTML = `<option value="">Select Property</option>`;
 
     const properties = getCustomerProperties();
@@ -180,11 +193,15 @@ document.addEventListener("DOMContentLoaded", function () {
       option.textContent = property.title || property.name || "Untitled Property";
       interestedProperty.appendChild(option);
     });
+
+    if (currentVal) {
+      interestedProperty.value = currentVal;
+    }
   }
 
 
   /* =====================================
-  6. DISPLAY CUSTOMERS
+     6. DISPLAY CUSTOMERS
   ===================================== */
 
   function displayCustomers() {
@@ -244,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  7. ADD / EDIT MODAL OPEN & CLOSE
+     7. ADD / EDIT MODAL OPEN & CLOSE
   ===================================== */
 
   function openAddCustomerModal() {
@@ -293,7 +310,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  8. SAVE (ADD OR EDIT) CUSTOMER
+     8. SAVE (ADD OR EDIT) CUSTOMER
   ===================================== */
 
   if (customerForm) {
@@ -364,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  9. SEARCH & FILTERS
+     9. SEARCH & FILTERS
   ===================================== */
 
   if (customerSearch) {
@@ -381,7 +398,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  10. VIEW, EDIT & REMOVE CUSTOMER
+     10. VIEW, EDIT & REMOVE CUSTOMER
   ===================================== */
 
   function viewCustomer(customerId) {
@@ -498,7 +515,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  11. BACKDROP & ESCAPE CLOSING
+     11. BACKDROP & ESCAPE CLOSING
   ===================================== */
 
   if (customerModal) {
@@ -530,11 +547,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   /* =====================================
-  12. INITIALIZE PAGE
+     12. INITIALIZE PAGE
   ===================================== */
 
   populatePropertyDropdown();
   displayCustomers();
   updateCustomerStatistics();
+
+  waitForUser().then(async (user) => {
+    if (!user) return;
+    currentUserId = user.uid;
+
+    const [cloudCustomers, cloudProps, cloudRemoved, cloudOverrides] = await Promise.all([
+      loadCloudData(currentUserId, STORAGE_KEY, null),
+      loadCloudData(currentUserId, "estateFlowProperties", null),
+      loadCloudData(currentUserId, "estateFlowRemovedStaticProperties", null),
+      loadCloudData(currentUserId, "estateFlowSamplePropertyOverrides", null)
+    ]);
+
+    if (cloudCustomers !== null) {
+      customers = normalizeArray(cloudCustomers);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+    } else if (customers.length > 0) {
+      saveCloudData(currentUserId, STORAGE_KEY, customers).catch(() => { });
+    }
+
+    if (cloudProps !== null) {
+      localStorage.setItem("estateFlowProperties", JSON.stringify(normalizeArray(cloudProps)));
+    }
+    if (cloudRemoved !== null) {
+      localStorage.setItem("estateFlowRemovedStaticProperties", JSON.stringify(normalizeArray(cloudRemoved).map(String)));
+    }
+    if (cloudOverrides && typeof cloudOverrides === "object") {
+      localStorage.setItem("estateFlowSamplePropertyOverrides", JSON.stringify(cloudOverrides));
+    }
+
+    populatePropertyDropdown();
+    displayCustomers();
+    updateCustomerStatistics();
+
+    subscribeCloudData(currentUserId, STORAGE_KEY, (val) => {
+      customers = normalizeArray(val);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+      displayCustomers();
+      updateCustomerStatistics();
+    });
+
+    subscribeCloudData(currentUserId, "estateFlowProperties", (val) => {
+      localStorage.setItem("estateFlowProperties", JSON.stringify(normalizeArray(val)));
+      populatePropertyDropdown();
+    });
+  });
 
 });
